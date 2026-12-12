@@ -1,5 +1,6 @@
 package com.backend.Recommendation_System.controller;
 
+import com.backend.Recommendation_System.dto.MovieInfo;
 import com.backend.Recommendation_System.dto.TMDBMovieResponseDTO;
 import com.backend.Recommendation_System.service.TMDBMovieService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,9 +24,9 @@ public class TMDBMovieController {
         this.tmdbMovieService = tmdbMovieService;
     }
 
-    @GetMapping("/addMovie")
-    public ResponseEntity<List<TMDBMovieResponseDTO.MovieInfo>> addMovie() {
-        List<TMDBMovieResponseDTO.MovieInfo> moviesInfo = tmdbMovieService.fetchMovieFromTMDB();
+    @GetMapping("/addMovie/{page}")
+    public ResponseEntity<List<MovieInfo>> addMovie(@PathVariable int page) {
+        List<MovieInfo> moviesInfo = tmdbMovieService.fetchMovieFromTMDB(page);
 
         return ResponseEntity.status(HttpStatus.OK).body(moviesInfo);
     }
