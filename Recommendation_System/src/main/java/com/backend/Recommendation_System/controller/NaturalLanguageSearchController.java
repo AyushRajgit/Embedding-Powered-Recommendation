@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5174/")
 @RestController
 @RequestMapping("/api/naturalLanguage")
 public class NaturalLanguageSearchController {
@@ -21,7 +22,7 @@ public class NaturalLanguageSearchController {
         this.naturalLanguageSearchService = naturalLanguageSearchService;
     }
 
-    @GetMapping("/similarMovie")
+    @PostMapping("/similarMovie")
     public ResponseEntity<List<CosineMovieData>> getSimilarMovie(@RequestBody NaturalLanguageRequest naturalLanguageRequest) {
         List<CosineMovieData> similarMovies = naturalLanguageSearchService.getSimilarMovies(naturalLanguageRequest);
         return ResponseEntity.status(HttpStatus.OK).body(similarMovies);

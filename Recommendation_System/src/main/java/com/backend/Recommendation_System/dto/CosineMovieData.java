@@ -13,4 +13,5 @@ public class CosineMovieData {
     private String movieName;
     private String description;
     private Double cosineSimilarity;
+    private String imageUrl;
 }

@@ -29,12 +29,12 @@ public class CurrentMovieSimilarityService {
     }
 
     public void initializeMovieVectors() {
-        embedding_modal.getMovieVectors().clear();
         embedding_modal.constructMoviesEmbeddingVectors();
         movieVector = embedding_modal.getMovieVectors();
     }
 
     public List<CosineMovieData> getSimilarMovies(CosineMovieData currentMovieData) {
+        movieVector = new ArrayList<>();
         initializeMovieVectors();
 
         Movie currentMovie = tmdbMovieRepository.findMovieByMovieId(currentMovieData.getMovieId())
@@ -48,7 +48,8 @@ public class CurrentMovieSimilarityService {
                     movieData.getMovieId(),
                     movieData.getMovieName(),
                     movieData.getDescription(),
-                    cosineSimilarity
+                    cosineSimilarity,
+                    movieData.getImageUrl()
             ));
         }
 

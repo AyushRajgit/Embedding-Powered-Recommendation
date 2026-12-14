@@ -13,5 +13,6 @@ public class EmbeddingMovieData {
     private Long movieId;
     private String movieName;
     private String description;
+    private String imageUrl;
     private float[] vector;
 }

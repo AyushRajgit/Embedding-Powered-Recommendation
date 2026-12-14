@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5174/")
 @RestController
 @RequestMapping("/api/currentMovie")
 public class CurrentMovieSimilarityController {
@@ -21,7 +22,7 @@ public class CurrentMovieSimilarityController {
         this.currentMovieSimilarityService = currentMovieSimilarityService;
     }
 
-    @GetMapping("/similarity")
+    @PostMapping("/similarity")
     public ResponseEntity<List<CosineMovieData>> getSimilarMovies(@RequestBody CosineMovieData currentMovieData) {
         List<CosineMovieData> similarMovie = currentMovieSimilarityService.getSimilarMovies(currentMovieData);
         return ResponseEntity.status(HttpStatus.OK).body(similarMovie);

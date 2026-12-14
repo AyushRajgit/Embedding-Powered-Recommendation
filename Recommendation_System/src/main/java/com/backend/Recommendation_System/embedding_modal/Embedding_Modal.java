@@ -2,6 +2,7 @@ package com.backend.Recommendation_System.embedding_modal;
 
 import com.backend.Recommendation_System.dto.EmbeddingMovieData;
 import com.backend.Recommendation_System.entity.Movie;
+import com.backend.Recommendation_System.repository.FetchMovieRepository;
 import com.backend.Recommendation_System.repository.TMDBMovieRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.Getter;
@@ -21,10 +22,10 @@ public class Embedding_Modal {
 
     private final EmbeddingModel embeddingModal;
     private List<EmbeddingMovieData> movieVectors;
-    private final TMDBMovieRepository movieRepo;
+    private final FetchMovieRepository movieRepo;
 
     @Autowired
-    public Embedding_Modal(EmbeddingModel embeddingModal, TMDBMovieRepository movieRepo) {
+    public Embedding_Modal(EmbeddingModel embeddingModal, FetchMovieRepository movieRepo) {
         this.embeddingModal = embeddingModal;
         this.movieVectors = new ArrayList<>();
         this.movieRepo = movieRepo;
@@ -48,7 +49,7 @@ public class Embedding_Modal {
     }
 
     public void constructMoviesEmbeddingVectors() {
-        List<Movie> movies = movieRepo.findAll();
+        List<Movie> movies = movieRepo.findAllMovies();
 
         for (Movie movie : movies) {
             float[] vector = getEmbeddingVector(movie.getMovie_name(), movie.getMovie_description(), movie.getPopularity());
@@ -56,6 +57,7 @@ public class Embedding_Modal {
                     movie.getMovie_id(),
                     movie.getMovie_name(),
                     movie.getMovie_description(),
+                    movie.getPoster_path(),
                     vector
             ));
         }

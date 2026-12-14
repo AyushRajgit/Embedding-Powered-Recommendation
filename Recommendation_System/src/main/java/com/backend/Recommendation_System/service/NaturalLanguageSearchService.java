@@ -26,12 +26,12 @@ public class NaturalLanguageSearchService {
     }
 
     public void initializeMovieVectors() {
-        embedding_modal.getMovieVectors().clear();
         embedding_modal.constructMoviesEmbeddingVectors();
         movieVector = embedding_modal.getMovieVectors();
     }
 
     public List<CosineMovieData> getSimilarMovies(NaturalLanguageRequest naturalLanguageRequest) {
+        movieVector = new ArrayList<>();
         initializeMovieVectors();
         float[] userVector = embedding_modal.getEmbeddingVector(naturalLanguageRequest.getNaturalLanguage());
 
@@ -42,7 +42,8 @@ public class NaturalLanguageSearchService {
                     movieData.getMovieId(),
                     movieData.getMovieName(),
                     movieData.getDescription(),
-                    cosineSimilarity
+                    cosineSimilarity,
+                    movieData.getImageUrl()
             ));
         }
 
