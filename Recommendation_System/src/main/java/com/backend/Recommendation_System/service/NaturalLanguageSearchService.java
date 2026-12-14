@@ -2,7 +2,9 @@ package com.backend.Recommendation_System.service;
 
 import com.backend.Recommendation_System.dto.CosineMovieData;
 import com.backend.Recommendation_System.dto.EmbeddingMovieData;
+import com.backend.Recommendation_System.dto.NaturalLanguageRequest;
 import com.backend.Recommendation_System.embedding_modal.Embedding_Modal;
+import org.checkerframework.checker.units.qual.K;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -16,16 +18,22 @@ public class NaturalLanguageSearchService {
     @Value("${top.K.Movie.Recommendation}")
     private int K_RECOMMENDATION;
     private final Embedding_Modal embedding_modal;
-    private final List<EmbeddingMovieData> movieVector;
+    private List<EmbeddingMovieData> movieVector;
 
     @Autowired
     public NaturalLanguageSearchService(Embedding_Modal embedding_modal) {
         this.embedding_modal = embedding_modal;
-        this.movieVector = this.embedding_modal.getMovieVectors();
     }
 
-    public List<CosineMovieData> getSimilarMovies(String naturalLanguage) {
-        float[] userVector = embedding_modal.getEmbeddingVector(naturalLanguage);
+    public void initializeMovieVectors() {
+        embedding_modal.getMovieVectors().clear();
+        embedding_modal.constructMoviesEmbeddingVectors();
+        movieVector = embedding_modal.getMovieVectors();
+    }
+
+    public List<CosineMovieData> getSimilarMovies(NaturalLanguageRequest naturalLanguageRequest) {
+        initializeMovieVectors();
+        float[] userVector = embedding_modal.getEmbeddingVector(naturalLanguageRequest.getNaturalLanguage());
 
         List<CosineMovieData> movieDataList = new ArrayList<>();
         for (EmbeddingMovieData movieData : movieVector) {
@@ -39,7 +47,7 @@ public class NaturalLanguageSearchService {
         }
 
 
-        movieDataList.sort((vector1, vector2) -> Double.compare(vector1.getCosineSimilarity(), vector2.getCosineSimilarity()));
+        movieDataList.sort((vector1, vector2) -> Double.compare(vector2.getCosineSimilarity(), vector1.getCosineSimilarity()));
 
         return getTopKMovies(movieDataList);
     }

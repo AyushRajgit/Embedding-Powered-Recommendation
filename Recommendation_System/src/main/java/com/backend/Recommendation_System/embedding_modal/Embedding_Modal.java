@@ -26,7 +26,7 @@ public class Embedding_Modal {
     @Autowired
     public Embedding_Modal(EmbeddingModel embeddingModal, TMDBMovieRepository movieRepo) {
         this.embeddingModal = embeddingModal;
-        movieVectors = new ArrayList<>();
+        this.movieVectors = new ArrayList<>();
         this.movieRepo = movieRepo;
     }
 
@@ -47,7 +47,6 @@ public class Embedding_Modal {
         return embeddingVector;
     }
 
-    @PostConstruct
     public void constructMoviesEmbeddingVectors() {
         List<Movie> movies = movieRepo.findAll();
 
@@ -60,6 +59,8 @@ public class Embedding_Modal {
                     vector
             ));
         }
+
+        System.out.println("Movie embedding completed!!");
     }
 
 }
